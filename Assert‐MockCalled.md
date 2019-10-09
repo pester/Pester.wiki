@@ -114,3 +114,12 @@ mocked command are made which did not match any mock's parameter filter (resulti
 being executed instead of a mock), these calls to the original command are not tracked in the call history.
 In other words, `Assert-MockCalled` can only be used to check for calls to the mocked implementation, not
 to the original.
+
+Parameter names can be aliased and thus available via an unexpected variable.  Within the `-ParameterFilter` block one can `Write-Host` all available parameter variable names and even write the value as needed:
+
+```
+Assert-MockCalled CommandName -Times 1 -ParameterFilter {
+  Write-Host (Get-Variable | Select-Object -Property Name)
+  Write-Host $variableToInspect
+}            
+```
