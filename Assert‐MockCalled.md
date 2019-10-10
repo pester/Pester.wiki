@@ -115,11 +115,10 @@ being executed instead of a mock), these calls to the original command are not t
 In other words, `Assert-MockCalled` can only be used to check for calls to the mocked implementation, not
 to the original.
 
-Parameter names can be aliased and thus available via an unexpected variable.  Within the `-ParameterFilter` block one can `Write-Host` all available parameter variable names and even write the value as needed:
+Parameter names can be aliased and thus available via an unexpected variable.  Within the `-ParameterFilter` block one can `Write-Host` all available parameter variable names and values:
 
 ```
 Assert-MockCalled CommandName -Times 1 -ParameterFilter {
-  Write-Host (Get-Variable | Select-Object -Property Name)
-  Write-Host $variableToInspect
+  Write-Host (Get-Variable | Select-Object -Property Name,Value)
 }            
 ```
