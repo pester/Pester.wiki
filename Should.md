@@ -266,6 +266,9 @@ Note: The exception message match is a substring match, so the following asserti
 Get-Process -Name "process" -ErrorAction Stop  | Should -Throw # Should pass but fails the test
 ```
 
+**NOTE:** `Throw` will only process terminating errors (i.e. exceptions that were thrown).
+If you want to perform validation against non-terminating errors (i.e. `Write-Error` messages), you can [use the technique described here](https://github.com/pester/Pester/issues/366#issuecomment-489377880).
+
 ### BeNullOrEmpty
 
 Checks values for null or empty (strings). The static [String]::IsNullOrEmpty() method is used to do the comparison.
