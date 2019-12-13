@@ -17,12 +17,12 @@ Describe 'Testing BeforeEach and AfterEach' {
     $afterEachVariable = 'AfterEach has not been executed yet'
 
     It 'Demonstrates that BeforeEach may be defined after the It command' {
-        $beforeEachVariable | Should Be 'Set in a describe-scoped BeforeEach'
-        $afterEachVariable | Should Be 'AfterEach has not been executed yet'
+        $beforeEachVariable | Should -Be 'Set in a describe-scoped BeforeEach'
+        $afterEachVariable | Should -Be 'AfterEach has not been executed yet'
     }
 
     It 'Demonstrates that AfterEach has executed after the end of the first test' {
-        $afterEachVariable | Should Be 'AfterEach has been executed'
+        $afterEachVariable | Should -Be 'AfterEach has been executed'
     }
 
     BeforeEach {
