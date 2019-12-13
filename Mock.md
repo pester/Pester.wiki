@@ -136,12 +136,12 @@ Describe "ModuleMockExample" {
     }
 
     It "Original Hidden function is called" {
-        Exported | Should Be "Internal Module Function"
+        Exported | Should -Be "Internal Module Function"
     }
 
     It "Hidden is replaced with our implementation" {
         Mock Hidden { "Mocked" } -ModuleName ModuleMockExample
-        Exported | Should Be "Mocked"
+        Exported | Should -Be "Mocked"
     }
 }
 ```
