@@ -117,7 +117,7 @@ to the original.
 
 Parameter names can be aliased and thus available via an unexpected variable.  Within the `-ParameterFilter` block one can `Write-Host` all available parameter variable names and values:
 
-```
+```powershell
 Assert-MockCalled CommandName -Times 1 -ParameterFilter {
   Write-Host (Get-Variable | Select-Object -Property Name,Value)
 }            
