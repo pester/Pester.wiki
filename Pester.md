@@ -6,7 +6,7 @@ Pester tests can execute any command or script that is accessible to a pester te
 
 Pester contains a powerful set of Mocking Functions that allow tests to mimic and mock the functionality of any command inside of a piece of PowerShell code being tested. See [[Mocking with Pester]].
 
-Pester can produce artifacts such as Test Results and can be used for [[Generating Code Coverage metrics]] output files which can be used for reporting purposes and in build pipelines.  See [[Showing Test Results in CI (TeamCity, AppVeyor, Azure DevOps)]]
+Pester can produce artifacts such as Test Results and can be used for Generating [[Code Coverage]] metrics output files which can be used for reporting purposes and in build pipelines.  See [[Showing Test Results in CI (TeamCity, AppVeyor, Azure DevOps)]]
 
 ## Creating a Pester Test
 
@@ -49,7 +49,7 @@ Test scripts named with or without this suffix can be run manually using -Script
 Invoke-Pester -Script .\Test-ScriptWithPesterTest.ps1
 ```
 
-In addition to filename discovery of the *.Tests.ps1 pattern by the Invoke-Pester command, Pester discovers [[Describe]] blocks (logical groupings of tests) within the test file (see [[Describe]]).
+In addition to filename discovery of the *.Tests.ps1 pattern by the [[Invoke‐Pester]] command, Pester discovers [[Describe]] blocks (logical groupings of tests) within the test file (see [[Describe]]).
 
 The [[Describe]] block can contain several behavior validations expressed in [[It]] blocks (see [[It]]). Each [[It]] block should test one thing and throw an exception if the test fails. Pester will consider any [[It]] block that throws an exception to be a failed test. 
 
@@ -59,7 +59,7 @@ Pester provides a command called [[Should]] that can perform various comparisons
 
 Use the [[Invoke‐Pester]] command to run tests (see [[Invoke‐Pester]]). [[Invoke‐Pester]] be run against all the *.Tests.ps1 files in an entire tree of directories or it can zero in on just one test group (`Describe` block) using ```-TestName``` parameter.  The ```-Tag``` parameter in the [[Describe]] block can also be used for targeted testing, categorization and filtering of tests.  
 
-As of Pester version 3.0, direct execution of any ```.Tests.ps1``` script file is available without using [[Invoke-Pester]] test harness; with test output written to the console.  By running tests directly, many of the benefits of the test framework are unavailable.  
+As of Pester version 3.0, direct execution of any ```.Tests.ps1``` script file is available without using [[Invoke‐Pester]] test harness; with test output written to the console.  By running tests directly, many of the benefits of the test framework are unavailable.  
 
 Benefits to running from [[Invoke-Pester]] test framework include the following:
 
