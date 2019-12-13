@@ -1,8 +1,8 @@
-Mocks the behavior of an existing command with an alternate implementation.
+Mocks the behavior of an existing command with an alternate implementation.  See [[Mocking with Pester]].
 
 ## Description
 
-This creates new behavior for any existing command within the scope of a `Describe` or `Context` block. The function allows you to specify a script block that will become the command's new behavior.
+This creates new behavior for any existing command within the scope of a [[Describe]] or [[Context]] block. The function allows you to specify a script block that will become the command's new behavior.
 
 Optionally, you may create a Parameter Filter which will examine the parameters passed to the mocked command and will invoke the mocked behavior only if the values of the parameter values pass the filter. If
 they do not, the original command implementation will be invoked instead of a mock.
@@ -10,11 +10,11 @@ they do not, the original command implementation will be invoked instead of a mo
 You may create multiple mocks for the same command, each using a different ParameterFilter. ParameterFilters will be evaluated in reverse order of their creation. The last one created will be the first to be evaluated.
 The mock of the first filter to pass will be used. The exception to this rule are Mocks with no filters. They will always be evaluated last since they will act as a "catch all" mock.
 
-Mocks can be marked Verifiable. If so, the `Assert-VerifiableMocks` command can be used to check if all Verifiable mocks were actually called. If any verifiable mock is not called, `Assert-VerifiableMocks` will throw an exception and indicate all mocks not called.
+Mocks can be marked Verifiable. If so, the [[Assert-VerifiableMocks]] command can be used to check if all Verifiable mocks were actually called. If any verifiable mock is not called, [[Assert-VerifiableMocks]] will throw an exception and indicate all mocks not called.
 
-If you wish to mock commands that are called from inside a script module, you can do so by using the `-ModuleName` parameter to the `Mock` command. This injects the mock into the specified module. If you do not specify a module name, the mock will be created in the same scope as the test script.  You may mock the same command multiple times, in different scopes, as needed. Each module's mock maintains a separate call history and verified status.
+If you wish to mock commands that are called from inside a script module, you can do so by using the `-ModuleName` parameter to the [[Mock]] command. This injects the mock into the specified module. If you do not specify a module name, the mock will be created in the same scope as the test script.  You may mock the same command multiple times, in different scopes, as needed. Each module's mock maintains a separate call history and verified status.
 
-**Warning:** If the call to the function you're trying to mock is made via a qualified name (like `MyModule\MyFunction`), your mock will not be invoked. This is a limitation of PowerShell 2.0 (see [#308](https://github.com/pester/Pester/issues/308)). As a workaround, either call your function with an unqualified name `MyFunction`, or create a wrapper function and mock that wrapper function instead.
+:warning: Warning: If the call to the function you're trying to mock is made via a qualified name (like `MyModule\MyFunction`), your mock will not be invoked. This is a limitation of PowerShell 2.0 (see [#308](https://github.com/pester/Pester/issues/308)). As a workaround, either call your function with an unqualified name `MyFunction`, or create a wrapper function and mock that wrapper function instead.
 
 ## Parameters
 
@@ -30,7 +30,7 @@ NOTE: Do not specify `param` or `dynamicparam` blocks in this script block. Thes
 
 #### `Verifiable`
 
-When this is set, the mock will be checked when `Assert-VerifiableMocks` is called.
+When this is set, the mock will be checked when [[Assert-VerifiableMocks]] is called.
 
 #### `ParameterFilter`
 
@@ -42,7 +42,7 @@ This ScriptBlock must return a boolean value. See examples for usage.
 
 Optional string specifying the name of the module where this command is to be mocked.  This should be a module that _calls_ the mocked command; it doesn't necessarily have to be the same module which originally implemented the command.
 
-NOTE: If this parameter is used, any calls to [`Assert-MockCalled`](https://github.com/pester/Pester/wiki/Assert-MockCalled) must be made with a matching ModuleName parameter.
+NOTE: If this parameter is used, any calls to [[Assert-MockCalled]] must be made with a matching ModuleName parameter.
 
 ## Example 1
 
@@ -66,7 +66,7 @@ This Mock will only be applied to `Get-ChildItem` calls within the user's temp d
 Mock Set-Content {} -Verifiable -ParameterFilter { $Path -eq "some_path" -and $Value -eq "Expected Value" }
 ```
 
-When this mock is used, if the Mock is never invoked and `Assert-VerifiableMocks` is called, an exception will be thrown. The command behavior will do nothing since the ScriptBlock is empty.
+When this mock is used, if the Mock is never invoked and [[Assert-VerifiableMocks]] is called, an exception will be thrown. The command behavior will do nothing since the ScriptBlock is empty.
 
 ## Example 4
 
