@@ -30,7 +30,8 @@ function BeAwesome($ActualValue, [switch] $Negate)
 Add-AssertionOperator -Name  BeAwesome `
                     -Test  $function:BeAwesome `
                     -Alias 'BA'
-
+```
+```powershell
 PS C:\> "bad" | should -BeAwesome
 {bad} is not Awesome
 ```
