@@ -342,12 +342,12 @@ Describe "Add-Numbers" {
 
     It "adds positive numbers" {
         $sum = Add-Numbers 2 3
-        $sum | should be 5
+        $sum | Should -Be 5
     }
 
     It "ensures that 2 + 2 does not equal 5" {
         $sum = Add-Numbers 2 2
-        $sum | should not be 5
+        $sum | Should -Not -Be 5
     }
 }
 ```
