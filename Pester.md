@@ -92,7 +92,7 @@ An example of an MSBuild target that calls Pester's convenience helper Batch fil
 </Target>
 ```
 
-The MSBuild example will start a PowerShell session, import the Pester Module and call [[Invoke-Pester]] within the current directory. If any test fails, it will return an exit code equal to the number of failed tests and all test results will be saved to Test.xml using NUnit's Schema.  This file can be published as test results as part of the build into most build systems like Azure Devops, CruiseControl, TeamCity, TFS or Jenkins. See [[Showing Test Results in CI (TeamCity, AppVeyor, Azure DevOps)]]
+The MSBuild example will start a PowerShell session, import the Pester Module and call [[Invoke‐Pester]] within the current directory. If any test fails, it will return an exit code equal to the number of failed tests and all test results will be saved to Test.xml using NUnit's Schema.  This file can be published as test results as part of the build into most build systems like Azure Devops, CruiseControl, TeamCity, TFS or Jenkins. See [[Showing Test Results in CI (TeamCity, AppVeyor, Azure DevOps)]]
 
 ## Other Examples
 
