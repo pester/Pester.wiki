@@ -289,7 +289,7 @@ Get-Process -Name "process" -ErrorAction Stop  | Should -Throw # Should pass but
 **NOTE:** `Throw` is used to validate terminating errors (i.e. exceptions that were thrown).
 If you want to perform validation against non-terminating errors (i.e. `Write-Error` messages), you can [use the technique described here](https://github.com/pester/Pester/issues/366#issuecomment-489377880).
 
-**NOTE:** If you are calling a cmdlet and want to force all errors to be terminating errors so that they can be caught by `-Should -Throw`, then append `-ErrorAction Stop` to the cmdlet parameters as shown in the example above.
+**NOTE:** If you are calling a cmdlet and want to force all errors to be terminating errors so that they can be caught by `| -Should -Throw`, then append `-ErrorAction Stop` to the cmdlet parameters as shown in the example above.
 
 ### BeNullOrEmpty
 
