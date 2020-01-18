@@ -1,1 +1,1 @@
-:warning: This page has been moved to the [pester.dev](https://pester.dev/docs/additional-resources/articles) website :warning:
+This page has been moved to the [pester.dev](https://pester.dev/docs/additional-resources/articles) website.
