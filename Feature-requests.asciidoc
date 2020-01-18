@@ -1,3 +1,1 @@
-1, Good to have switch to terminate invoke-pester in case of first test case failed.
-
-2, Good to have a way to know if my current It block failed or not, so aftereach block can take action if failed
+This page has moved to https://pester.dev/docs/contributing/feature-requests.
