@@ -1,3 +1,5 @@
+:warning: This wiki is no longer maintained, please visit the https://pester.dev website instead.
+
 ## Concepts
 
 * [[What is Pester?|Pester]]
