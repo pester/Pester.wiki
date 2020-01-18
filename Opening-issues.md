@@ -1,0 +1,1 @@
+This page has moved to https://pester.dev/docs/contributing/reporting-issues.
