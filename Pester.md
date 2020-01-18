@@ -1,1 +1,1 @@
-This page has moved to https://pester.dev/docs/quick-start.
+This page has moved to https://pester.dev/docs/quick-start/#what-is-pester.
